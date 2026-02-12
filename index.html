@@ -3,34 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Valentine's Gifts</title>
+    <title>Valentine's Day</title>
     <style>
-        body { font-family: Arial, sans-serif; }
-        .quiz { margin: 20px 0; }
-        .quiz button { margin: 5px; }
+        .gift-box {
+            display: inline-block;
+            border: 1px solid #ccc;
+            margin: 10px;
+            padding: 10px;
+            max-width: 200px;
+        }
+        .quiz-option {
+            display: block;
+            margin: 5px 0;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
     </style>
 </head>
 <body>
-    <h1>Valentine's Gifts</h1>
-    <div class="quiz">
-        <h2>Interactive Quiz</h2>
-        <p>What's your ideal Valentine's gift?</p>
-        <button onclick="checkAnswer('flowers')">Flowers</button>
-        <button onclick="checkAnswer('chocolate')">Chocolate</button>
-        <button onclick="checkAnswer('jewelry')">Jewelry</button>
-        <div id="result"></div>
+    <h1>Do you love me?</h1>
+    <p>Yes, I do love you!</p>
+
+    <h2>Gifts</h2>
+    <div class="gift-box">
+        <h3>Gift 1</h3>
+        <p>Take this quiz!</p>
+        <div id="quiz1">
+            <label class="quiz-option">
+                <input type="radio" name="quiz1" value="wrong"> Wrong answer
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="quiz1" value="correct"> Correct answer
+            </label>
+            <div id="quiz1-feedback"></div>
+        </div>
     </div>
+
+    <div class="gift-box">
+        <h3>Gift 2</h3>
+        <p>Here’s a love letter just for you!</p>
+        <div>
+            <p>Love is the most precious gift of all...</p>
+        </div>
+    </div>
+
+    <div class="gift-box">
+        <h3>Gift 3</h3>
+        <p>Enjoy these memories!</p>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+            <div style="background-color: #f0f0f0; height: 100px;"></div>
+            <div style="background-color: #f0f0f0; height: 100px;"></div>
+            <div style="background-color: #f0f0f0; height: 100px;"></div>
+            <div style="background-color: #f0f0f0; height: 100px;"></div>
+            <div style="background-color: #f0f0f0; height: 100px;"></div>
+        </div>
+    </div>
+
     <script>
-        let attempts = 0;
-        function checkAnswer(answer) {
-            attempts++;
-            const resultDiv = document.getElementById('result');
-            if (answer === 'chocolate') {
-                resultDiv.innerHTML = `Correct! You got it in ${attempts} attempts.`;
-            } else {
-                resultDiv.innerHTML = `Try again! Attempt ${attempts}.`;
-            }
-        }
+        const quiz1Feedback = document.getElementById('quiz1-feedback');
+        document.querySelectorAll('input[name="quiz1"]').forEach((input) => {
+            input.addEventListener('change', () => {
+                if (input.value === 'correct') {
+                    quiz1Feedback.textContent = 'Correct!';
+                    quiz1Feedback.className = 'correct';
+                } else {
+                    quiz1Feedback.textContent = 'Try again!';
+                    quiz1Feedback.className = 'incorrect';
+                }
+            });
+        });
     </script>
 </body>
 </html>
