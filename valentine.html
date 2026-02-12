@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Experience</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f9e4e7; color: #333; }
+        h1 { color: #d5006d; }
+        #quiz { margin: 20px 0; }
+        #gallery img { width: 200px; margin: 10px; border-radius: 10px; }
+    </style>
+    <script>
+        function checkQuiz() {
+            const answer = document.querySelector('input[name="love-answer"]').value;
+            const result = document.getElementById('quiz-result');
+            if(answer.toLowerCase() === 'love') {
+                result.innerHTML = '<p style="color: green;">Correct! Love is the right answer.</p>';
+            } else {
+                result.innerHTML = '<p style="color: red;">Oops! Try again.</p>';
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Welcome to Your Valentine's Day Experience</h1>
+    <div id="quiz">
+        <h2>Quiz: What is the answer to true love?</h2>
+        <input type="text" name="love-answer" placeholder="Your answer here">
+        <button onclick="checkQuiz()">Submit</button>
+        <div id="quiz-result"></div>
+    </div>
+    <div id="love-letter">
+        <h2>Your Love Letter</h2>
+        <p>Dearest,</p>
+        <p>On this beautiful Valentine's Day, I want to express my feelings for you. You are the joy in my life and my greatest treasure.</p>
+        <p>With all my love, forever yours.</p>
+    </div>
+    <div id="gallery">
+        <h2>Photo Gallery</h2>
+        <img src="photo1.jpg" alt="Love Picture 1">
+        <img src="photo2.jpg" alt="Love Picture 2">
+        <img src="photo3.jpg" alt="Love Picture 3">
+    </div>
+</body>
+</html>
